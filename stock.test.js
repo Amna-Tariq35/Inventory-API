@@ -1,8 +1,7 @@
-
 const calculateStock = require('./stock');
 
 test('Should calculate remaining stock correctly', () => {
-    expect(calculateStock(100, 30)).toBe(80);
+    expect(calculateStock(100, 30)).toBe(70);
 });
 
 test('Should reject when sold exceeds quantity', () => {
