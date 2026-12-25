@@ -1,10 +1,13 @@
-
-const express = require('express');
+﻿const express = require('express');
 const calculateStock = require('./stock');
+const client = require('prom-client');
 
 const app = express();
 
 app.use(express.json());
+
+// Collect default application metrics
+client.collectDefaultMetrics();
 
 // GET /health Endpoint
 app.get('/health', (req, res) => {
@@ -12,6 +15,16 @@ app.get('/health', (req, res) => {
         status: 'success',
         message: 'Inventory API is running'
     });
+});
+
+// GET /metrics Endpoint
+app.get('/metrics', async (req, res) => {
+    try {
+        res.set('Content-Type', client.register.contentType);
+        res.end(await client.register.metrics());
+    } catch (error) {
+        res.status(500).end(error.message);
+    }
 });
 
 // POST /stock Endpoint
